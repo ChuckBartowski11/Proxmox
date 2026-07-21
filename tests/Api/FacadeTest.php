@@ -108,6 +108,25 @@ final class FacadeTest extends TestCase
         $this->proxmox($http)->qemu()->remove('pve1', 100, purge: true);
     }
 
+    public function testClusterPoolManagement(): void
+    {
+        $requests = [];
+        $http = new MockHttpClient(function (string $method, string $url, array $options) use (&$requests): JsonMockResponse {
+            $requests[] = [$method, $url, $options['body'] ?? ''];
+
+            return new JsonMockResponse(['data' => null]);
+        });
+
+        $proxmox = $this->proxmox($http);
+        $proxmox->cluster()->createPool('customers', 'hosting clients');
+        $proxmox->cluster()->updatePool('customers', ['vms' => '101,102']);
+
+        $this->assertStringEndsWith('/api2/json/pools', $requests[0][1]);
+        $this->assertStringContainsString('poolid=customers', $requests[0][2]);
+        $this->assertSame('PUT', $requests[1][0]);
+        $this->assertStringEndsWith('/api2/json/pools/customers', $requests[1][1]);
+    }
+
     public function testFacadeCachesApiInstances(): void
     {
         $proxmox = $this->proxmox(new MockHttpClient());

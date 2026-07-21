@@ -1,6 +1,30 @@
-# Proxmox VE SDK for PHP
+<div align="center">
 
-A modern, fully typed PHP SDK for the **Proxmox VE API** — virtual machines (QEMU), containers (LXC), cluster, storage, backups, networking, and access control.
+<img src=".github/banner.svg" alt="Proxmox VE SDK for PHP" width="100%">
+
+# 🖧 Proxmox VE SDK for PHP
+
+**A modern, fully typed PHP SDK for the Proxmox VE API — QEMU, LXC, cluster, storage, backups.**
+
+[![PHP Version](https://img.shields.io/badge/PHP-%3E%3D%208.2-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![Symfony](https://img.shields.io/badge/Symfony-6.4%20%7C%207.x-000000?logo=symfony&logoColor=white)](https://symfony.com/)
+[![Tests](https://img.shields.io/badge/tests-17%20passing-brightgreen?logo=github)](tests/)
+[![License](https://img.shields.io/badge/license-MIT-yellow)](LICENSE)
+
+*QEMU · LXC · Cluster · Storage · Backups · Network · Access control · Task helpers*
+
+[Installation](#installation) · [Quick Start](#quick-start-plain-php) · [Tasks (UPID)](#asynchronous-tasks-upid) · [API Reference](#api-reference)
+
+</div>
+
+---
+
+```php
+$vmid = (int) $proxmox->cluster()->nextId()->data;
+$task = $proxmox->qemu()->clone('pve1', 9000, $vmid, ['name' => 'web01', 'full' => 1]);
+$proxmox->nodes()->waitForTask('pve1', $task->upid());
+$proxmox->qemu()->start('pve1', $vmid);
+```
 
 Framework-agnostic core — usable from any PHP project, script, or worker — with an optional bundle for first-class Symfony integration. Authenticated with API tokens or ticket/cookie credentials, typed exceptions, async task helpers, and a comment-free, strictly typed codebase (PHP 8.2+, `declare(strict_types=1)` everywhere).
 
@@ -285,9 +309,14 @@ $proxmox->lxc()->create('pve1', 200, [
 
 ### Cluster
 
-`$proxmox->cluster()` — `version()`, `status()`, `resources(?type)` (filter: `vm`, `storage`, `node`, `sdn`), `tasks()`, `nextId()`, `options()` / `setOptions()`, `haResources()`.
+`$proxmox->cluster()` — `version()`, `status()`, `resources(?type)` (filter: `vm`, `storage`, `node`, `sdn`), `tasks()`, `nextId()`, `options()` / `setOptions()`, `haResources()`, and resource pools: `pools()`, `pool(poolId)`, `createPool(poolId, ?comment)`, `updatePool(poolId, fields)` (add/remove `vms`/`storage` members, `delete => 1` to remove), `deletePool(poolId)`.
 
 `nextId()` + `create()` is the standard provisioning pattern shown in the Quick Start.
+
+```php
+$proxmox->cluster()->createPool('customers');
+$proxmox->cluster()->updatePool('customers', ['vms' => '101,102']);
+```
 
 ### Storage
 

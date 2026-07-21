@@ -47,4 +47,32 @@ final class ClusterApi extends AbstractApi
     {
         return $this->get('/cluster/ha/resources');
     }
+
+    public function pools(): ApiResponse
+    {
+        return $this->get('/pools');
+    }
+
+    public function pool(string $poolId): ApiResponse
+    {
+        return $this->get('/pools/'.rawurlencode($poolId));
+    }
+
+    public function createPool(string $poolId, ?string $comment = null): ApiResponse
+    {
+        return $this->post('/pools', array_filter([
+            'poolid' => $poolId,
+            'comment' => $comment,
+        ]));
+    }
+
+    public function updatePool(string $poolId, array $fields): ApiResponse
+    {
+        return $this->put('/pools/'.rawurlencode($poolId), $fields);
+    }
+
+    public function deletePool(string $poolId): ApiResponse
+    {
+        return $this->delete('/pools/'.rawurlencode($poolId));
+    }
 }

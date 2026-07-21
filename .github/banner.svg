@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-label="Proxmox VE SDK for PHP">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171717"/>
+      <stop offset="0.55" stop-color="#3d2205"/>
+      <stop offset="1" stop-color="#e57000"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e57000"/>
+      <stop offset="1" stop-color="#ffd9b0"/>
+    </linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#ffffff" opacity="0.09"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="280" rx="16" fill="url(#bg)"/>
+  <rect width="1200" height="280" rx="16" fill="url(#dots)"/>
+
+  <g opacity="0.16" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="935" y="58" width="66" height="52" rx="8"/>
+    <rect x="1019" y="58" width="66" height="52" rx="8"/>
+    <rect x="935" y="126" width="66" height="52" rx="8"/>
+    <rect x="1019" y="126" width="66" height="52" rx="8"/>
+    <path d="M968 110v16M1052 110v16M1001 84h18M1001 152h18"/>
+    <path d="M965 208h120M965 228h90" stroke-width="4"/>
+  </g>
+
+  <g opacity="0.22" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20" fill="#ffffff">
+    <text x="76" y="228">$proxmox-&gt;qemu()-&gt;clone('pve1', 9000, $vmid);</text>
+  </g>
+
+  <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="76" y="118" font-size="64" font-weight="800" fill="#ffffff" letter-spacing="-1">Proxmox VE SDK</text>
+    <text x="76" y="166" font-size="30" font-weight="500" fill="#ffd9b0">for PHP — QEMU, LXC &amp; cluster automation</text>
+  </g>
+
+  <rect x="78" y="188" width="220" height="6" rx="3" fill="url(#accent)"/>
+
+  <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ffffff" opacity="0.85" text-anchor="middle">
+    <g>
+      <rect x="700" y="52" width="86" height="30" rx="15" fill="#ffffff" opacity="0.12"/>
+      <text x="743" y="72">QEMU</text>
+    </g>
+    <g>
+      <rect x="798" y="52" width="70" height="30" rx="15" fill="#ffffff" opacity="0.12"/>
+      <text x="833" y="72">LXC</text>
+    </g>
+    <g>
+      <rect x="700" y="94" width="98" height="30" rx="15" fill="#ffffff" opacity="0.12"/>
+      <text x="749" y="114">Cluster</text>
+    </g>
+    <g>
+      <rect x="810" y="94" width="108" height="30" rx="15" fill="#ffffff" opacity="0.12"/>
+      <text x="864" y="114">Backups</text>
+    </g>
+  </g>
+</svg>
