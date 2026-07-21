@@ -9,6 +9,7 @@
 [![PHP Version](https://img.shields.io/badge/PHP-%3E%3D%208.2-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![Symfony](https://img.shields.io/badge/Symfony-6.4%20%7C%207.x-000000?logo=symfony&logoColor=white)](https://symfony.com/)
 [![Tests](https://img.shields.io/badge/tests-17%20passing-brightgreen?logo=github)](tests/)
+[![Packagist](https://img.shields.io/packagist/v/chuckbartowski/proxmox-sdk?label=packagist&color=f28d1a)](https://packagist.org/packages/chuckbartowski/proxmox-sdk)
 [![License](https://img.shields.io/badge/license-MIT-yellow)](LICENSE)
 
 *QEMU · LXC · Cluster · Storage · Backups · Network · Access control · Task helpers*
@@ -80,29 +81,10 @@ Framework-agnostic core — usable from any PHP project, script, or worker — w
 
 ## Installation
 
-If the package is available on [Packagist](https://packagist.org/packages/chuckbartowski/proxmox-sdk):
+The package is published on [Packagist](https://packagist.org/packages/chuckbartowski/proxmox-sdk):
 
 ```bash
 composer require chuckbartowski/proxmox-sdk
-```
-
-Otherwise, install it straight from the Git repository — add it as a VCS source in your project's `composer.json`:
-
-```json
-{
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/ChuckBartowski11/Proxmox"
-        }
-    ]
-}
-```
-
-Then require it:
-
-```bash
-composer require chuckbartowski/proxmox-sdk:^1.0
 ```
 
 ## Quick Start (plain PHP)
