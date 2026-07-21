@@ -31,8 +31,8 @@
   </g>
 
   <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="76" y="118" font-size="64" font-weight="800" fill="#ffffff" letter-spacing="-1">Proxmox VE SDK</text>
-    <text x="76" y="166" font-size="30" font-weight="500" fill="#ffd9b0">for PHP — QEMU, LXC &amp; cluster automation</text>
+    <text x="76" y="118" font-size="58" font-weight="800" fill="#ffffff" letter-spacing="-1">Proxmox VE SDK PHP</text>
+    <text x="76" y="166" font-size="30" font-weight="500" fill="#ffd9b0">QEMU, LXC &amp; cluster automation</text>
   </g>
 
   <rect x="78" y="188" width="220" height="6" rx="3" fill="url(#accent)"/>
