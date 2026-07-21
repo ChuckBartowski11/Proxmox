@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src=".github/banner.svg" alt="Proxmox VE SDK for PHP" width="100%">
+<img src=".github/banner.svg?v=2" alt="Proxmox VE SDK for PHP" width="100%">
 
 # 🖧 Proxmox VE SDK for PHP
 
