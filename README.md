@@ -54,6 +54,7 @@ Framework-agnostic core — usable from any PHP project, script, or worker — w
 - [Error Handling](#error-handling)
 - [Testing](#testing)
 - [Security Notes](#security-notes)
+- [WHMCS module](#whmcs-module)
 - [License](#license)
 
 ---
@@ -402,6 +403,24 @@ $proxmox = new Proxmox(new ProxmoxClient('host', tokenId: 't@pve!x', tokenSecret
 - A fresh Proxmox VE ships with a self-signed certificate. Rather than disabling `verify_ssl`, install a proper certificate (ACME is built into Proxmox) — keep `verify_ssl: false` strictly for lab environments.
 - Keep credentials in `.env.local` or your secret vault — never commit them.
 - `remove()` on guests (especially with `purge: true`), `deleteVolume()` and `rollbackSnapshot()` are irreversible — gate destructive calls behind confirmation flows in your application.
+
+## WHMCS module
+
+A ready-to-use **WHMCS provisioning module** ships in [`whmcs/modules/servers/proxmoxsdk/`](whmcs/modules/servers/proxmoxsdk). It provisions VPS by cloning a template through this SDK — clone + wait + start on create, suspend/resume, terminate (stop + purge), and reboot.
+
+**Install**
+
+1. `composer require chuckbartowski/proxmox-sdk` in your WHMCS root.
+2. Copy the `proxmoxsdk` folder into `<whmcs>/modules/servers/`.
+3. Add a server with **Type: Proxmox VE (SDK)**, the PVE hostname, the token id (`user@realm!name`) as username, and the **token secret** in the *Access Hash* field.
+4. Set the config options: **Node**, **Template VMID**, and **VMID base** (the new VMID is `base + service id`, so it is deterministic and collision-free).
+
+| Operation | SDK call |
+|---|---|
+| Create | `qemu()->clone()` → `nodes()->waitForTask()` → `qemu()->start()` |
+| Suspend / Unsuspend | `qemu()->suspend()` / `resume()` |
+| Terminate | `qemu()->stop()` → `remove(purge: true)` |
+| Reboot | `qemu()->reboot()` |
 
 ## License
 
